@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<title>Account & Data Deletion – Fitness Copilot</title>
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<style>
+  body {
+    font-family: system-ui, sans-serif;
+    max-width: 800px;
+    margin: 0 auto;
+    padding: 22px;
+    line-height: 1.55;
+    background: #0f172a;
+    color: #e5e7eb;
+  }
+  h1 { font-size: 1.7rem; color: #fff; }
+  h2 { font-size: 1.25rem; margin-top: 1.8rem; color: #f3f4f6; }
+  .card {
+    background: #1e293b;
+    padding: 20px;
+    border-radius: 14px;
+    border: 1px solid #334155;
+    margin-top: 16px;
+  }
+  input, textarea, select {
+    width: 100%;
+    padding: 10px;
+    border-radius: 8px;
+    border: 1px solid #334155;
+    background: #0f172a;
+    color: #fff;
+    margin-top: 4px;
+    box-sizing: border-box;
+  }
+  textarea { height: 90px; }
+  button {
+    margin-top: 14px;
+    padding: 10px 18px;
+    border: none;
+    border-radius: 8px;
+    background: #22c55e;
+    color: #022c22;
+    font-size: 1rem;
+    cursor: pointer;
+    font-weight: 600;
+  }
+  button:hover { filter: brightness(1.07); }
+  .note {
+    background: #1e3a8a;
+    padding: 14px;
+    border-radius: 10px;
+    margin-bottom: 20px;
+    font-size: 0.9rem;
+    border: 1px solid #3b82f6;
+  }
+  .small { color: #9ca3af; font-size: 0.85rem; margin-top: 6px; }
+</style>
+</head>
+
+<body>
+
+<h1>Account & Data Deletion – Fitness Copilot</h1>
+
+<p>
+  Use this page to request deletion of your Fitness Copilot account or personal data.  
+  All requests must be sent from your email app.  
+</p>
+
+<div class="note">
+  <strong>Important:</strong> When you press <b>Send Request</b>, your email app (Gmail, Outlook, etc.) will open with a pre-filled email.  
+  You must press <b>Send</b> to complete the request.
+</div>
+
+<h2>Your Options</h2>
+
+<div class="card">
+  <h3>Option 1 – Delete entire account + all personal data</h3>
+  <p>This permanently deletes your Fitness Copilot account and all linked data.</p>
+
+  <h3>Option 2 – Delete personal data only</h3>
+  <p>Your account remains active but all stored data is erased.</p>
+
+  <p class="small">Both actions are permanent once completed.</p>
+</div>
+
+<h2>Submit Your Request</h2>
+
+<div class="card">
+
+  <label for="email">Your email address (linked to your account):</label>
+  <input id="email" type="email" placeholder="you@example.com" />
+
+  <label for="type" style="margin-top:14px;">What would you like to delete?</label>
+  <select id="type">
+    <option value="Delete my entire account and all associated data">
+      Delete entire account + all data
+    </option>
+    <option value="Delete my personal data but keep my account active">
+      Delete personal data only
+    </option>
+  </select>
+
+  <label for="message" style="margin-top:14px;">Additional message (optional):</label>
+  <textarea id="message" placeholder="Add any details or questions..."></textarea>
+
+  <button onclick="sendEmail()">Send Request</button>
+
+  <p class="small">
+    You will receive a confirmation email once the deletion is completed (usually within 30 days).
+  </p>
+</div>
+
+<script>
+function sendEmail() {
+  const email = document.getElementById('email').value.trim();
+  const type = document.getElementById('type').value;
+  const message = document.getElementById('message').value.trim();
+
+  if (!email) {
+    alert("Please enter your email address.");
+    return;
+  }
+
+  const subject = encodeURIComponent("Fitness Copilot Data/Account Deletion Request");
+
+  const bodyLines = [
+    "I would like to request the following action:",
+    type,
+    "",
+    "My account email:",
+    email,
+    "",
+    "Additional message:",
+    message || "(none)"
+  ];
+
+  const body = encodeURIComponent(bodyLines.join("\n"));
+
+  // Opens Gmail / default email app with pre-filled email
+  window.location.href = `mailto:fitnesscopilot@gmail.com?subject=${subject}&body=${body}`;
+}
+</script>
+
+</body>
+</html>
